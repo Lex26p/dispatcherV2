@@ -1,21 +1,15 @@
-﻿# CMakeList.txt: проект CMake для dispatcherV2; включите исходный код и определения,
-# укажите здесь логику для конкретного проекта.
-#
-cmake_minimum_required (VERSION 3.10)
+cmake_minimum_required(VERSION 3.23)
 
-# Включение горячей перезагрузки для компиляторов MSVC, если поддерживается.
-if (POLICY CMP0141)
-  cmake_policy(SET CMP0141 NEW)
-  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
+if (POLICY CMP0091)
+    cmake_policy(SET CMP0091 NEW)
 endif()
 
-project ("dispatcherV2")
+project(dispatcher
+    VERSION 0.1.0
+    DESCRIPTION "Local industrial dispatcher and monitoring system"
+    LANGUAGES CXX
+)
 
-# Добавьте источник в исполняемый файл этого проекта.
-add_executable (dispatcherV2 "dispatcherV2.cpp" "dispatcherV2.h")
-
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET dispatcherV2 PROPERTY CXX_STANDARD 20)
-endif()
-
-# TODO: Добавьте тесты и целевые объекты, если это необходимо.
+include(cmake/DispatcherOptions.cmake)
+include(cmake/DispatcherCore.cmake)
+include(cmake/DispatcherTests.cmake)
